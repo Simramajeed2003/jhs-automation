@@ -1,0 +1,60 @@
+Test Case ID,Test Case Name,Test Scenario,Preconditions,Test Steps,Expected Result,Priority,Test Type,Status
+TC_ED_001,Verify Example.com Page Load,Verify that example.com loads successfully,Browser is open and internet connection is available,"1. Open browser
+2. Navigate to https://example.com","Page loads successfully with HTTP 200 status code",High,Functional,Not Executed
+TC_ED_002,Verify Page Title Contains Example Domain,Verify that the page title contains the text 'Example Domain',Browser is open,"1. Open browser
+2. Navigate to https://example.com
+3. Check the page title","Page title should contain 'Example Domain'",High,Functional,Not Executed
+TC_ED_003,Verify Exact Page Title,Verify that the page title is exactly 'Example Domain',Browser is open,"1. Open browser
+2. Navigate to https://example.com
+3. Verify the exact page title","Page title should be exactly 'Example Domain'",High,Functional,Not Executed
+TC_ED_004,Verify Main Heading Display,Verify that the main heading 'Example Domain' is displayed,example.com is loaded,"1. Navigate to https://example.com
+2. Locate the main heading (H1)
+3. Verify heading text","Main heading 'Example Domain' should be visible on the page",High,UI,Not Executed
+TC_ED_005,Verify Descriptive Paragraph Text,Verify that descriptive paragraph is present on the page,example.com is loaded,"1. Navigate to https://example.com
+2. Locate the paragraph containing descriptive text
+3. Verify text content","Paragraph containing 'This domain is for use in illustrative examples' should be visible",Medium,UI,Not Executed
+TC_ED_006,Verify More Information Link Presence,Verify that 'More information...' link is present,example.com is loaded,"1. Navigate to https://example.com
+2. Locate the 'More information...' link
+3. Verify link is visible","'More information...' link should be visible on the page",High,Functional,Not Executed
+TC_ED_007,Verify More Information Link URL,Verify that 'More information...' link has correct href attribute,example.com is loaded,"1. Navigate to https://example.com
+2. Locate the 'More information...' link
+3. Inspect the href attribute","Link href should be 'https://www.iana.org/domains/example'",Medium,Functional,Not Executed
+TC_ED_008,Verify More Information Link Navigation,Verify that clicking 'More information...' link navigates to IANA page,example.com is loaded,"1. Navigate to https://example.com
+2. Click on 'More information...' link
+3. Verify the destination URL","User should be redirected to IANA domain page (iana.org)",High,Functional,Not Executed
+TC_ED_009,Verify HTML Structure,Verify that basic HTML structure is proper,example.com is loaded,"1. Navigate to https://example.com
+2. Inspect the page structure
+3. Verify body and div elements exist","Page should have proper HTML structure with body and div elements",Low,Technical,Not Executed
+TC_ED_010,Verify Page Load Time,Verify that page loads within acceptable time,Browser is open and internet connection is stable,"1. Note the start time
+2. Navigate to https://example.com
+3. Note the end time when page fully loads
+4. Calculate load time","Page should load in under 5 seconds",Medium,Performance,Not Executed
+TC_ED_011,Verify Viewport Meta Tag,Verify that viewport meta tag exists for responsive design,example.com is loaded,"1. Navigate to https://example.com
+2. Inspect the HTML head section
+3. Check for viewport meta tag","Viewport meta tag should be present in the page",Low,Technical,Not Executed
+TC_ED_012,Verify Heading Hierarchy,Verify that proper heading hierarchy is maintained,example.com is loaded,"1. Navigate to https://example.com
+2. Inspect all heading tags
+3. Verify H1 tag count","Page should have exactly one H1 tag",Medium,Accessibility,Not Executed
+TC_ED_013,Verify Link Accessibility,Verify that link has accessible text,example.com is loaded,"1. Navigate to https://example.com
+2. Locate the 'More information...' link
+3. Verify link text is not empty","Link should have non-empty accessible text",Medium,Accessibility,Not Executed
+TC_ED_014,Verify Mobile Viewport Display,Verify that page displays correctly on mobile viewport,example.com is loaded,"1. Set browser viewport to 375x667 (iPhone size)
+2. Navigate to https://example.com
+3. Verify all elements are visible","Page should display correctly with all elements visible on mobile viewport",High,Responsive,Not Executed
+TC_ED_015,Verify Tablet Viewport Display,Verify that page displays correctly on tablet viewport,example.com is loaded,"1. Set browser viewport to 768x1024 (iPad size)
+2. Navigate to https://example.com
+3. Verify all elements are visible","Page should display correctly with all elements visible on tablet viewport",Medium,Responsive,Not Executed
+TC_ED_016,Verify Desktop Viewport Display,Verify that page displays correctly on desktop viewport,example.com is loaded,"1. Set browser viewport to 1920x1080 (Desktop size)
+2. Navigate to https://example.com
+3. Verify all elements are visible","Page should display correctly with all elements visible on desktop viewport",Medium,Responsive,Not Executed
+TC_ED_017,Verify HTTP Response Code,Verify that server returns 200 OK status,Browser is open,"1. Navigate to https://example.com
+2. Capture the HTTP response code","Server should return HTTP 200 OK status",High,Technical,Not Executed
+TC_ED_018,Verify Page Reload,Verify that page can be reloaded successfully,example.com is already loaded,"1. Navigate to https://example.com
+2. Refresh the page (F5 or reload button)
+3. Verify page loads again","Page should reload successfully without errors",Medium,Functional,Not Executed
+TC_ED_019,Verify Browser Back Navigation,Verify browser back button functionality,User has navigated from example.com to IANA page,"1. Navigate to https://example.com
+2. Click 'More information...' link
+3. Click browser back button","User should return to example.com page",Medium,Functional,Not Executed
+TC_ED_020,Verify Page Accessibility Score,Verify that page meets basic accessibility standards,example.com is loaded,"1. Navigate to https://example.com
+2. Run accessibility audit (using browser tools)
+3. Review accessibility score","Page should have minimal accessibility violations",Low,Accessibility,Not Executed
