@@ -1,32 +1,43 @@
-// editpage.spec.js
-import { test} from '@playwright/test';
+import { test, expect } from '@playwright/test';
 import { LoginTeacher } from '../POM-tests/loginteacher.js';
-import { EditPage} from '../POM-tests/editpage.js';
+import { EditPage } from '../POM-tests/editpage.js';
 
-test('open edit dropdown for Dr Shabbir Indorwala and take screenshot', async ({ page }) => {
-  test.setTimeout(120_000);
+test('open action dropdown for a specific doctor row and capture screenshots', async ({ page }) => {
+  test.setTimeout(120_000); // 120s for slow networks
 
   const login = new LoginTeacher(page);
   const editPage = new EditPage(page);
 
-  // Step 1: Login
+  // reuse existing login helper (same credentials you used before)
   await login.loginAndCapture('20433355', 'hussain5152', 'test-results/teacher-dashboard.png');
 
-  // Step 2: Go to the doctor listing page (like your export test)
+  // navigate to doctor listing (same URL pattern as other tests)
   await page.goto('https://jhs-test.beyondvision.biz/teacher/doctor', { waitUntil: 'networkidle' });
 
-  // Step 3: Open the action dropdown for Dr Shabbir Indorwala (M.D.)
-  await editPage.openEditDropdownForDoctor('Dr Shabbir Indorwala (M.D test.)', 'test-results/edit-dropdown-open.png');
+  // Wait for the table/listing header to be present (re-using a stable check)
+  await page.waitForSelector("h4.d-flex.align-items-center", { state: 'visible', timeout: 10000 });
 
-  console.log('✅ Dropdown opened and screenshot captured successfully.');
+  // Target doctor name (exact visible text from your message)
+  const doctorFullName = 'DR Shabbir';
 
-    // click the Edit option and wait for the edit form/modal to appear
-  await editPage.clickEditOptionAndWaitForForm('Dr Shabbir Indorwala (M.D test.)', {
-    editText: 'Edit',
-    formSelector: 'form#doctor-edit-form, .doctor-edit-modal, form[action*="update"]',
-    screenshotPath: 'test-results/edit-form-open.png'
+  // Perform the composed POM action which highlights, screenshots, opens action dropdown and screenshots
+  await editPage.openActionDropdownForDoctorByName(doctorFullName, {
+    nameHighlightScreenshot: 'test-results/edit-doctor-name-highlight.png',
+    actionDropdownScreenshot: 'test-results/edit-doctor-action-dropdown.png'
   });
+  // ✅ NEW VALIDATION: Check that all required fields are filled before proceeding
+  const validation = await editPage.validateRequiredFieldsAreFilled();-
+  // ASSERTIONS in the test spec file
+  expect(validation.allFilled, `Required fields should be filled. Empty fields: ${validation.emptyFields.join(', ')}`).toBe(true);
+  // Example: update only name and active checkbox (same behavior as earlier)
+await editPage.updateEditForm({
+  doctorName: 'DR Shabbir testing',
+  active: true
+}, {
+  beforeScreenshot: 'test-results/edit-form-before-update.png',
+  afterScreenshot: 'test-results/edit-after-update.png',
+  waitTimeout: 20000
+});
 
-  console.log('✅ Edit clicked and edit form appeared (screenshot saved).');
 
 });

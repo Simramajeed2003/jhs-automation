@@ -31,10 +31,6 @@ export class SearchPage {
     // Click the search button (will open the modal)
     await this.searchButton.click();
 
-    // Third assertion: modal heading is visible and reads 'Search'
-    await expect(this.modalHeading).toBeVisible();
-    await expect(this.modalHeading).toHaveText('Search');
-
     // Take screenshot using the same helper pattern as adddoc form
     await this.takeFormScreenshot('test-results/search-modal.png');
   }

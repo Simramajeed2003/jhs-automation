@@ -4,7 +4,7 @@ import { SearchPage } from '../POM-tests/searchpage.js';
 
 test('search modal opens from doctor listing and shows Search heading', async ({ page }) => {
   test.setTimeout(120_000); // 120s for slow networks
-  const login = new LoginTeacher(page);
+  const login = new LoginTeacher(page)
   const searchPage = new SearchPage(page);
 
   // perform login using provided credentials from existing helper
@@ -18,7 +18,8 @@ test('search modal opens from doctor listing and shows Search heading', async ({
 
   // Run the composed verification which includes assertions and screenshot
   await searchPage.verifyDoctorListingAndOpenSearch();
-
+  
+  
   // Click the Doctor field inside modal to open its dropdown and take a screenshot
 
 });
